@@ -1,0 +1,343 @@
+/* ===================== RESET & BASE ===================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  /* Soft purple-blue gradient background */
+  background: linear-gradient(135deg, #6A5AE0 0%, #8E6FF7 45%, #B18CFF 100%);
+}
+
+/* ===================== GAME CARD ===================== */
+.game-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 460px;
+  border-radius: 24px;
+  padding: 36px 32px;
+  box-shadow: 0 25px 60px rgba(60, 40, 130, 0.35);
+  text-align: center;
+  animation: fadeIn 0.5s ease;
+}
+
+.title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #2E2352;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #8A8398;
+  margin-top: 4px;
+  margin-bottom: 24px;
+}
+
+/* ===================== SCORE BOARD ===================== */
+.score-board {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.score-box {
+  flex: 1;
+  background: #F5F3FF;
+  border-radius: 16px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: box-shadow 0.3s ease;
+}
+
+.score-label {
+  font-size: 0.78rem;
+  color: #8A8398;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.score-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #6A5AE0;
+}
+
+/* ===================== CHOICES DISPLAY ===================== */
+.choices-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.choice-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.choice-panel-label {
+  font-size: 0.75rem;
+  color: #8A8398;
+  font-weight: 600;
+}
+
+.choice-emoji {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #F5F3FF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.4rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Glow effect applied to the winning side's emoji circle */
+.choice-emoji.winner-glow {
+  box-shadow: 0 0 0 4px #6A5AE0, 0 0 24px rgba(106, 90, 224, 0.6);
+  transform: scale(1.08);
+}
+
+.vs-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #C7C2D9;
+}
+
+/* ===================== RESULT BOX ===================== */
+.result-box {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2E2352;
+  background: #F5F3FF;
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 26px;
+  transition: all 0.3s ease;
+  animation: fadeIn 0.4s ease;
+}
+
+.result-box.win {
+  background: #E6F9EF;
+  color: #1D9E63;
+}
+
+.result-box.lose {
+  background: #FDEAEA;
+  color: #E14848;
+}
+
+.result-box.draw {
+  background: #FFF6E0;
+  color: #C98A0A;
+}
+
+/* ===================== CHOICE BUTTONS ===================== */
+.button-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.choice-btn {
+  flex: 1;
+  background: #F5F3FF;
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 16px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease, opacity 0.3s ease;
+}
+
+.choice-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  background: #EDE8FF;
+  border-color: #6A5AE0;
+}
+
+.choice-btn:active {
+  transform: scale(0.95);
+}
+
+/* Buttons are disabled once the match has been won */
+.choice-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+.choice-btn:disabled:hover {
+  transform: none;
+  background: #F5F3FF;
+  border-color: transparent;
+}
+
+.btn-emoji {
+  font-size: 2rem;
+}
+
+.btn-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #2E2352;
+}
+
+/* ===================== RESET BUTTON ===================== */
+.reset-btn {
+  background: transparent;
+  border: none;
+  color: #8A8398;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 10px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.reset-btn:hover {
+  background: #F5F3FF;
+  color: #6A5AE0;
+}
+
+/* ===================== MATCH-END OVERLAY & POPUP ===================== */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 20, 60, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 100;
+}
+
+/* Shown by adding this class via JS when the match ends */
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.popup-card {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 40px 32px;
+  text-align: center;
+  max-width: 360px;
+  width: 100%;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+  transform: scale(0.85);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.overlay.show .popup-card {
+  transform: scale(1);
+}
+
+.popup-emoji {
+  font-size: 3.2rem;
+  margin-bottom: 10px;
+  animation: bounce 1.2s ease infinite;
+}
+
+.popup-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #2E2352;
+  margin-bottom: 8px;
+}
+
+/* Glow text treatment used when the USER wins the match */
+.popup-title.glow-win {
+  color: #1D9E63;
+  text-shadow: 0 0 18px rgba(29, 158, 99, 0.45);
+}
+
+/* Muted treatment used when the COMPUTER wins the match */
+.popup-title.glow-lose {
+  color: #E14848;
+  text-shadow: 0 0 18px rgba(225, 72, 72, 0.35);
+}
+
+.popup-message {
+  font-size: 0.95rem;
+  color: #6B6478;
+  margin-bottom: 18px;
+}
+
+.popup-score {
+  display: inline-block;
+  background: #F5F3FF;
+  color: #6A5AE0;
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 8px 20px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+
+.play-again-btn {
+  background: linear-gradient(135deg, #6A5AE0, #8E6FF7);
+  color: #fff;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  padding: 13px 28px;
+  border-radius: 50px;
+  cursor: pointer;
+  width: 100%;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.play-again-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px rgba(106, 90, 224, 0.4);
+}
+
+.play-again-btn:active {
+  transform: translateY(0);
+}
+
+/* ===================== ANIMATIONS ===================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 420px) {
+  .game-card { padding: 28px 20px; }
+  .choice-emoji { width: 68px; height: 68px; font-size: 1.9rem; }
+  .btn-emoji { font-size: 1.6rem; }
+  .popup-card { padding: 32px 24px; }
+}

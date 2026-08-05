@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Rock Paper Scissors Game</title>
+
+<!-- Google Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-card">
+
+  <h1 class="title">Rock Paper Scissors</h1>
+  <p class="subtitle">First to 10 points wins the match!</p>
+
+  <!-- Score board -->
+  <div class="score-board">
+    <div class="score-box">
+      <span class="score-label">You</span>
+      <span class="score-value" id="userScore">0</span>
+    </div>
+    <div class="score-box">
+      <span class="score-label">Computer</span>
+      <span class="score-value" id="computerScore">0</span>
+    </div>
+  </div>
+
+  <!-- Choices shown after a round is played -->
+  <div class="choices-display">
+    <div class="choice-panel">
+      <span class="choice-panel-label">You chose</span>
+      <div class="choice-emoji" id="userChoiceEmoji">❔</div>
+    </div>
+
+    <div class="vs-text">VS</div>
+
+    <div class="choice-panel">
+      <span class="choice-panel-label">Computer chose</span>
+      <div class="choice-emoji" id="computerChoiceEmoji">❔</div>
+    </div>
+  </div>
+
+  <!-- Result message -->
+  <div class="result-box" id="resultBox">Make your move!</div>
+
+  <!-- Player buttons -->
+  <div class="button-row">
+    <button class="choice-btn" data-choice="rock">
+      <span class="btn-emoji">✊</span>
+      <span class="btn-label">Rock</span>
+    </button>
+    <button class="choice-btn" data-choice="paper">
+      <span class="btn-emoji">✋</span>
+      <span class="btn-label">Paper</span>
+    </button>
+    <button class="choice-btn" data-choice="scissors">
+      <span class="btn-emoji">✌️</span>
+      <span class="btn-label">Scissors</span>
+    </button>
+  </div>
+
+  <button class="reset-btn" id="resetBtn">Reset Game</button>
+
+</div>
+
+<!-- ===================== MATCH-END POPUP ===================== -->
+<div class="overlay" id="overlay">
+  <div class="popup-card" id="popupCard">
+    <div class="popup-emoji" id="popupEmoji">🏆</div>
+    <h2 class="popup-title" id="popupTitle">Congratulations!</h2>
+    <p class="popup-message" id="popupMessage">You are the Final Winner 🎉</p>
+    <div class="popup-score" id="popupScore">10 - 4</div>
+    <button class="play-again-btn" id="playAgainBtn">Play Again</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html> 
